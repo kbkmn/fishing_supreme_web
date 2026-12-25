@@ -74,6 +74,6 @@ for (const [lang, [path, code, locale, title]] of Object.entries(LANGS)) {
 const day = new Date().toISOString().slice(0, 10)
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(LANGS).map(([p]) => `<url><loc>${HOME + p}</loc><lastmod>${day}</lastmod>${Object.values(LANGS).map(([q, c]) => `<xhtml:link rel="alternate" hreflang="${c}" href="${HOME + q}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${HOME}/"/></url>`).join('\n')}\n</urlset>\n`)
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n`)
-write('CNAME', HOST + '\n')
+write('CNAME', HOST)
 write('.nojekyll', '')
 write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cozy Fishing</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;background:#0b202c;color:#fff;font:700 20px system-ui,sans-serif}a{padding:16px 28px;border-radius:99px;background:#f2c14e;color:#111}</style></head><body><h1>404</h1><a href="/">Cozy Fishing</a></body></html>`)

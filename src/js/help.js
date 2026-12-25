@@ -544,7 +544,17 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
     $('wr-count').textContent = n >= NEAR ? `${n} / ${MAX}` : ''
     send.disabled = sending
     send.textContent = Site.t(sending ? 'wr_sending' : errors.fail ? 'wr_retry' : 'wr_send')
+    dialog.classList.toggle('sent', !done.hidden)
     title.textContent = Site.t(done.hidden ? 'wr_h' : 'wr_thanks')
+  }
+  const view = window.visualViewport
+  const fit = () => {
+    const tall = view ? view.height : innerHeight
+    dialog.style.setProperty('--vh', `${tall}px`)
+    dialog.style.setProperty('--vt', `${view ? view.offsetTop : 0}px`)
+    dialog.classList.toggle('low', tall < 380)
+    const field = document.activeElement
+    if (dialog.open && (field === text || field === mail)) field.scrollIntoView({ block: 'nearest' })
   }
   const save = () => {
     try { sessionStorage.setItem(DRAFT, JSON.stringify({ ...pick, text: text.value, reply: reply.checked, mail: mail.value })) } catch {}
@@ -621,10 +631,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
   $('wr-open').addEventListener('click', () => {
     if (!done.hidden) fresh()
     Site.track('write_open')
+    fit()
     dialog.showModal()
-    text.focus({ preventScroll: true })
+    if (Site.touch) title.focus({ preventScroll: true })
+    else text.focus({ preventScroll: true })
   })
-  $('wr-again').addEventListener('click', () => { fresh(); text.focus() })
   dialog.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dialog.close()))
   dialog.addEventListener('pointerdown', e => { if (e.target === dialog) dialog.close() })
   dialog.addEventListener('close', () => $('wr-open').focus({ preventScroll: true }))
@@ -635,6 +646,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
     if (e.shiftKey && (document.activeElement === first || document.activeElement === title)) { e.preventDefault(); last.focus() }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
   })
+  view?.addEventListener('resize', fit)
+  view?.addEventListener('scroll', () => { if (dialog.open) dialog.style.setProperty('--vt', `${view.offsetTop}px`) })
   restore()
   paint()
 }
