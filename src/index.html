@@ -1,0 +1,43 @@
+<header><nav><a href="#monsters" data-t="nav_monsters"></a><a href="#how" data-t="nav_help"></a><a href="#places" data-t="nav_places"></a><a href="#write" data-t="nav_write"></a><a class="keep" href="#faq" data-t="nav_faq"></a></nav>
+{{langs}}</header>
+<main>
+<section id="home"><div id="hero" class="scene" aria-hidden="true"></div><h1>Cozy Fishing</h1><div class="lead"><p data-t="hero_line"></p><a class="pill" data-play="top" href="{{play_top}}" data-t="hero_play"></a><a class="teaser" href="#monsters"><b data-t="mon_new"></b> <span data-t="mon_teaser"></span></a></div></section>
+<section id="both"><div class="say"><h2 data-t="both_h"></h2><p data-t="both_p"></p></div>
+<div class="kit" aria-hidden="true"><div class="phone"><img width="900" height="1950" data-art="phone" alt=""></div><div class="watch"><i></i><div><img width="900" height="900" data-art="watch" alt=""></div></div></div></section>
+<div id="hill" aria-hidden="true"></div>
+<section id="monsters"><p class="new" data-t="mon_new"></p><h2 data-t="mon_title"></h2><p data-t="mon_lead"></p><div class="pair"><figure class="mon mon-squid" data-mon="squid"><canvas aria-hidden="true"></canvas><figcaption data-t="mon_squid"></figcaption></figure><figure class="mon mon-serpent" data-mon="serpent"><canvas aria-hidden="true"></canvas><figcaption data-t="mon_serpent"></figcaption></figure></div><p class="dim" data-t="mon_soon"></p></section>
+<section id="how"><h2 data-t="how_h"></h2><svg class="ring" viewBox="0 0 560 370"><g><path d="M363.9 60.6A150 150 0 0 1 424.2 143.7M412.2 134.2L424.2 143.7L427.3 128.7"/><path d="M424.2 226.3A150 150 0 0 1 363.9 309.4M369.2 295.0L363.9 309.4L379.0 307.7"/><path d="M196.1 309.4A150 150 0 0 1 135.8 226.3M147.8 235.8L135.8 226.3L132.7 241.3"/><path d="M135.8 143.7A150 150 0 0 1 196.1 60.6M190.8 75.0L196.1 60.6L181.0 62.3"/></g><text x="280" y="47" data-t="how_1_b"></text><text x="430" y="197" data-t="how_2_b"></text><text x="280" y="347" data-t="how_3_b"></text><text x="130" y="197" data-t="how_4_b"></text></svg></section>
+<section id="places"><h2 data-t="places_h"></h2><div id="stage" aria-hidden="true"></div><div id="spots"><div role="group" data-aria="nav_places"></div><span data-t="places_more"></span></div></section>
+<section id="write"><h2 data-t="wr_h"></h2><p data-t="wr_p"></p><button class="pill" type="button" id="wr-open" data-t="wr_open"></button>
+<dialog id="wr" aria-labelledby="wr-title">
+<div class="sheet">
+<div class="wr-top"><h2 id="wr-title" tabindex="-1"></h2><button class="round wr-x" type="button" data-close data-aria="wr_close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+<form id="wr-form" novalidate>
+<div class="field"><span class="hp-lab" id="wr-topic-l" data-t="wr_topic">What is it about?</span><div class="seg" id="wr-topic" role="group" aria-labelledby="wr-topic-l"><button type="button" data-v="Question" data-t="wr_question">Question</button><button type="button" data-v="Problem" data-t="wr_problem">Problem</button><button type="button" data-v="Idea" data-t="wr_idea">Idea</button></div></div>
+<div class="field"><span class="hp-lab" id="wr-device-l" data-t="wr_device">Where do you play? (optional)</span><div class="seg" id="wr-device" role="group" aria-labelledby="wr-device-l"><button type="button" data-v="Phone" data-t="wr_phone">Phone</button><button type="button" data-v="Watch" data-t="wr_watch">Watch</button><button type="button" data-v="Both" data-t="wr_both">Both</button></div></div>
+<div class="field"><label for="wr-text" data-t="wr_text">Message</label><textarea id="wr-text" rows="5" required aria-describedby="wr-text-e wr-count"></textarea><div class="wr-under"><p class="wr-err" id="wr-text-e"></p><p class="note" id="wr-count"></p></div></div>
+<label class="check"><input type="checkbox" id="wr-reply"><span data-t="wr_reply">Answer me by email</span></label>
+<div class="field" id="wr-mail-f" hidden><label for="wr-mail" data-t="wr_mail">Your email</label><input id="wr-mail" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="wr-mail-e"><p class="wr-err" id="wr-mail-e"></p></div>
+<div class="wr-trap" aria-hidden="true"><input id="wr-site" type="text" name="homepage" tabindex="-1" autocomplete="off"></div>
+<p class="wr-err" id="wr-fail" role="alert"></p>
+<div class="btns"><button class="pill" type="submit" id="wr-send"></button></div>
+</form>
+<div id="wr-done" hidden><p id="wr-sent" data-t="wr_done">Your message is on its way to us. If you left an email, we can answer you there.</p><p class="note" id="wr-preview" data-t="wr_preview">This is a preview of the site: nothing was sent.</p><div class="btns"><button class="pill" type="button" data-close data-t="wr_ok">Close</button><button class="pill ghost" type="button" id="wr-again" data-t="wr_again">Write another</button></div></div>
+</div>
+</dialog></section>
+<section id="faq"><h2 data-t="hp_faq_h"></h2><div class="list">
+<details class="hp-d" id="lure"><summary data-t="hp_lure_h"></summary><div><p data-t="hp_lure_p"></p><div class="toy"><div class="tank"><canvas id="hp-water" tabindex="0" role="application" aria-describedby="hp-say hp-how" data-aria="hp_toy_aria"></canvas><div class="hp-keys">
+<button class="round" type="button" data-move="-1" data-aria="hp_up"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button class="round" type="button" data-move="1" data-aria="hp_down"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></div><p id="hp-say" aria-live="polite"></p><p id="hp-how" class="dim"></p></div><div><h4 data-t="hp_watch_b">On a watch</h4><p data-t="hp_watch">Turn the crown very slowly. One full turn should take longer than ten seconds.</p></div>
+<div><h4 data-t="hp_phone_b">On a phone</h4><p data-t="hp_phone">Put a finger down, pull it a couple of millimetres up or down and hold. The further you pull, the faster the lure goes. If it is too touchy, lower Reel sensitivity in the settings.</p></div>
+<div><h4 data-t="hp_popper_b">The Popper</h4><p data-t="hp_popper">It also needs to be led, but only works near the surface, down to 1.6 m.</p></div>
+<div><h4 data-t="hp_plain_b">All other baits</h4><p data-t="hp_plain">The opposite. Stop bread, worms, the Spoon, Live Bait or the Glowworm at a depth and leave them alone.</p></div>
+</div></details>
+<details class="hp-d" id="who"><summary data-t="hp_who_h"></summary><div><div class="pick"><label class="sr" for="hp-place" data-t="hp_place"></label><select id="hp-place"></select><div id="hp-time" class="seg" role="group" data-aria="hp_time"></div></div>
+<p id="hp-best" aria-live="polite"></p><ul id="hp-fish" class="fishes"></ul><div id="hp-more-row"><button class="plain" type="button" id="hp-more"></button></div><p class="dim" data-t="hp_key"></p></div></details>{{faq}}<details class="hp-d" id="weather"><summary data-t="hp_sky_h"></summary><div><p data-t="hp_sky"></p></div></details>
+<details class="hp-d" id="holidays"><summary data-t="hp_hol_h">Holiday fish</summary><div><p data-t="hp_hol_p">They come to every place while the holiday lasts. Seasons and holidays follow the date on your device.</p><ul id="hp-hol" class="hp-fish"></ul></div></details>
+<details class="hp-d" id="legends"><summary data-t="hp_leg_h">Spoiler: the signs of every legend</summary><div><p data-t="hp_leg_p">In the game you learn these from map pieces. Each sign that matches makes the legend more likely to come, and all three together make it two and a half times as likely. You still need a rod that reaches it.</p><ul id="hp-leg" class="hp-fish hp-leg"></ul></div></details>
+</div></section>
+</main>
+<footer><a data-play="bottom" href="{{play_bottom}}" data-t="hero_play"></a></footer>
