@@ -76,3 +76,4 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n`)
 write('CNAME', HOST + '\n')
 write('.nojekyll', '')
+write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cozy Fishing</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;background:#0b202c;color:#fff;font:700 20px system-ui,sans-serif}a{padding:16px 28px;border-radius:99px;background:#f2c14e;color:#111}</style></head><body><h1>404</h1><a href="/">Cozy Fishing</a></body></html>`)

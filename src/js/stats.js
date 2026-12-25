@@ -1,7 +1,17 @@
 const gtag = function () { (window.dataLayer ??= []).push(arguments) }
 if (Site.live) {
+  const jar = new Map()
+  Object.defineProperty(document, 'cookie', {
+    get: () => [...jar].map(p => p.join('=')).join('; '),
+    set(line) {
+      const [pair, ...rest] = String(line).split(';'), cut = pair.indexOf('='), name = pair.slice(0, cut).trim()
+      const ends = rest.map(r => r.trim()).find(r => /^expires=/i.test(r))
+      if (ends && Date.parse(ends.slice(8)) < Date.now()) jar.delete(name)
+      else jar.set(name, pair.slice(cut + 1).trim())
+    }
+  })
   gtag('js', new Date())
-  gtag('config', 'G-L5ZWGC22D5', { client_storage: 'none', allow_google_signals: false, allow_ad_personalization_signals: false })
+  gtag('config', 'G-L5ZWGC22D5', { allow_google_signals: false, allow_ad_personalization_signals: false })
   const start = () => setTimeout(() => {
     const s = document.createElement('script')
     s.async = true
